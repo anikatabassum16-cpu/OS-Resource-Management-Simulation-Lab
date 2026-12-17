@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS Resource Management & Simulation Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">OPERATING SYSTEMS • INTERACTIVE LEARNING</p><h1>OS Resource Management <span>& Simulation Lab</span></h1><p class="sub">Explore scheduling, memory, disk, synchronization and deadlock algorithms.</p></div><div class="status">● SIMULATOR READY</div></header>
+<nav id="tabs">
+<button class="active" data-tab="cpu">CPU Scheduling</button><button data-tab="memory">Memory</button><button data-tab="disk">Disk Scheduling</button><button data-tab="sync">Producer–Consumer</button><button data-tab="deadlock">Deadlock</button>
+</nav>
+<main>
+<section id="cpu" class="panel active">
+<div class="section-head"><div><p class="eyebrow">MODULE 01</p><h2>CPU Scheduling Simulator</h2><p>Compare process execution order and scheduling performance.</p></div></div>
+<div class="controls">
+<label>Algorithm<select id="cpuAlgo"><option>FCFS</option><option>SJF (Non-preemptive)</option><option>SRTF</option><option>Priority (Non-preemptive)</option><option>Round Robin</option></select></label>
+<label>Time quantum (RR)<input id="quantum" type="number" min="1" value="2"></label>
+</div>
+<p class="hint">Enter one process per row. Lower priority number means higher priority.</p>
+<table><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th></tr></thead><tbody id="processRows"></tbody></table>
+<div class="actions"><button id="addProcess" class="secondary">+ Add process</button><button id="runCpu">Run simulation</button><button id="resetCpu" class="ghost">Reset sample</button></div>
+<div id="cpuOutput" class="output empty">Run the simulation to see the Gantt chart and metrics.</div>
+</section>
+<section id="memory" class="panel">
+<div class="section-head"><div><p class="eyebrow">MODULE 02</p><h2>Memory & Page Replacement</h2><p>See how page replacement algorithms handle a reference string.</p></div></div>
+<div class="controls"><label>Algorithm<select id="memAlgo"><option>FIFO</option><option>LRU</option><option>Optimal</option></select></label><label>Number of frames<input id="frames" type="number" min="1" max="8" value="3"></label><label>Reference string<input id="refs" value="7,0,1,2,0,3,0,4,2,3,0,3,2"></label></div>
+<div class="actions"><button id="runMemory">Run page replacement</button></div><div id="memoryOutput" class="output empty">Enter pages separated by commas.</div>
+</section>
+<section id="disk" class="panel">
+<div class="section-head"><div><p class="eyebrow">MODULE 03</p><h2>Disk Scheduling</h2><p>Calculate the head movement for common disk scheduling policies.</p></div></div>
+<div class="controls"><label>Algorithm<select id="diskAlgo"><option>FCFS</option><option>SSTF</option><option>SCAN</option></select></label><label>Initial head position<input id="head" type="number" value="53"></label><label>Disk request queue<input id="requests" value="98,183,37,122,14,124,65,67"></label><label>Disk maximum cylinder<input id="diskMax" type="number" value="199"></label><label>SCAN direction<select id="direction"><option value="right">Right</option><option value="left">Left</option></select></label></div>
+<div class="actions"><button id="runDisk">Run disk scheduling</button></div><div id="diskOutput" class="output empty">Enter the request queue to calculate head movement.</div>
+</section>
+<section id="sync" class="panel">
+<div class="section-head"><div><p class="eyebrow">MODULE 04</p><h2>Producer–Consumer Simulation</h2><p>Model a bounded buffer and observe producer/consumer operations.</p></div></div>
+<div class="controls"><label>Buffer capacity<input id="capacity" type="number" min="1" max="10" value="4"></label><label>Next item<input id="itemValue" value="A"></label></div>
+<div class="buffer" id="bufferView"></div><div class="actions"><button id="produce">Produce item</button><button id="consume" class="secondary">Consume item</button><button id="clearBuffer" class="ghost">Clear buffer</button></div><div id="syncMessage" class="notice">Buffer is empty. Try producing an item.</div>
+<p class="hint">Concept: a real bounded-buffer solution uses synchronization primitives to prevent race conditions. This visual module demonstrates the buffer rules sequentially.</p>
+</section>
+<section id="deadlock" class="panel">
+<div class="section-head"><div><p class="eyebrow">MODULE 05</p><h2>Deadlock Detection</h2><p>Use the Banker's safety check with allocation, maximum and available resources.</p></div></div>
+<div class="controls"><label>Available resources (comma-separated)<input id="available" value="3,3,2"></label></div>
+<p class="hint">Sample has 5 processes and 3 resource types. Edit the matrices if needed.</p>
+<div class="matrix-wrap"><div><h3>Allocation</h3><textarea id="allocation" rows="5">0,1,0
+2,0,0
+3,0,2
+2,1,1
+0,0,2</textarea></div><div><h3>Maximum</h3><textarea id="maximum" rows="5">7,5,3
+3,2,2
+9,0,2
+2,2,2
+4,3,3</textarea></div></div>
+<div class="actions"><button id="runDeadlock">Check safe state</button></div><div id="deadlockOutput" class="output empty">Run the safety check to see whether a safe sequence exists.</div>
+</section>
+<footer><span>OS Resource Management & Simulation Lab</span><span>Educational simulator • Algorithms are simplified for learning</span></footer>
+</main><script src="script.js"></script></body></html>
